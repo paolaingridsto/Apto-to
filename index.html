@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apto</title>
+<meta name="description" content="Apto — Desenvolvimento e Reabilitação em Terapia Ocupacional">
+<meta name="theme-color" content="#061F3E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Apto">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<script>
+  /* ============================================================
+   *  COLE AQUI O LINK DO SEU APP (o da implantação, que termina em /exec)
+   * ============================================================ */
+  var APP_URL = 'https://script.google.com/macros/s/AKfycbwI4bOQxDWMZjLQIGI70cBSHNI91pg5cLG_uscLAWgv_tIPKWqwF2JnFdDnKZ9HkN2i/exec';
+</script>
+<style>
+  html,body{margin:0;height:100%;background:#061F3E;overflow:hidden}
+  #app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7F4EF;padding-top:env(safe-area-inset-top)}
+  #abertura{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;
+            background:linear-gradient(160deg,#061F3E 0%,#0A2F58 60%,#156D97 100%);color:#F9DFBC;
+            font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;transition:opacity .4s;z-index:2;text-align:center;padding:20px}
+  #abertura img{width:150px;height:150px;border-radius:50%;border:4px solid #D9C2A0;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  #abertura h1{margin:0;font-size:34px;letter-spacing:.5px}
+  #abertura p{margin:0;font-size:14px;color:#D9C2A0}
+  .gira{width:26px;height:26px;border:3px solid rgba(217,194,160,.3);border-top-color:#D9C2A0;border-radius:50%;animation:g .9s linear infinite}
+  @keyframes g{to{transform:rotate(360deg)}}
+  #abertura a{color:#F9DFBC;font-size:13px;display:none}
+  .sumir{opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="abertura">
+  <img src="icone-512.png" alt="">
+  <h1>Apto</h1>
+  <p>Desenvolvimento e Reabilitação em Terapia Ocupacional</p>
+  <div class="gira"></div>
+  <a id="link" target="_blank" rel="noopener">Demorando? Toque aqui para abrir no navegador</a>
+</div>
+<iframe id="app" title="Apto" allow="microphone; clipboard-read; clipboard-write; fullscreen"></iframe>
+<script>
+  var ab = document.getElementById('abertura'), fr = document.getElementById('app'), lk = document.getElementById('link');
+  if(/COLE_AQUI/.test(APP_URL)){
+    ab.querySelector('p').innerHTML = 'Falta colar o link do app no arquivo <b>index.html</b> (linha do APP_URL).';
+    ab.querySelector('.gira').style.display = 'none';
+  } else {
+    lk.href = APP_URL;
+    fr.addEventListener('load', function(){ setTimeout(function(){ ab.classList.add('sumir'); }, 300); });
+    fr.src = APP_URL;
+    setTimeout(function(){ lk.style.display = 'block'; }, 12000);
+  }
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
